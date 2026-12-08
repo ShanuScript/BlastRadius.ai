@@ -46,6 +46,7 @@ Old code + New code  ->  AST analysis (analyzer.py)  ->  Gemini (gemini_client.p
 direct callers, AI risk assessment, suggested tests, and a downloadable Markdown report.
 
 ## Run it
+> The project code is in the `blastradius-ai/` folder. Run `cd blastradius-ai` first.
 
 **Windows (easiest):** install Python (tick "Add Python to PATH"), double-click `run.bat`.
 
