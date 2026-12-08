@@ -6,7 +6,7 @@ BlastRadius AI compares the previous and updated versions of a Python file, find
 modified and deleted function, traces their direct callers, and asks Google Gemini to explain the
 risks and suggest regression tests.
 
-> Live demo: > Live demo: https://blastradiusai-vn6o9qdnfkkmjbv5p66zq4.streamlit.app
+> Live demo: https://blastradiusai-vn6o9qdnfkkmjbv5p66zq4.streamlit.app
 ## 1. Chosen vertical
 **GenAI & Developer Tools**, built for the *AI-Powered Code Change Impact Analysis* problem statement.
 
