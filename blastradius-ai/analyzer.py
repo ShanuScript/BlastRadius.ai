@@ -79,18 +79,26 @@ def compare(old: dict[str, FunctionInfo], new: dict[str, FunctionInfo]) -> Chang
     )
 
 
+def _reverse_index(funcs: dict[str, FunctionInfo]) -> dict[str, set[str]]:
+    """Map a called name -> set of functions that call it (built once, O(total calls))."""
+    index: dict[str, set[str]] = {}
+    for f in funcs.values():
+        for called in f.calls:
+            index.setdefault(called, set()).add(f.name)
+    return index
+
+
 def find_direct_callers(changes: ChangeSet,
                         old: dict[str, FunctionInfo],
                         new: dict[str, FunctionInfo]) -> dict[str, list[str]]:
     """Map each changed function to the functions that call it directly.
     Deleted functions are searched in the OLD code (those callers may now be broken)."""
+    old_idx, new_idx = _reverse_index(old), _reverse_index(new)
     result: dict[str, list[str]] = {}
-    for group, funcs in ((changes.added, new), (changes.modified, new), (changes.deleted, old)):
+    for group, idx in ((changes.added, new_idx), (changes.modified, new_idx), (changes.deleted, old_idx)):
         for name in group:
             short = name.split(".")[-1]
-            result[name] = sorted(
-                f.name for f in funcs.values() if f.name != name and short in f.calls
-            )
+            result[name] = sorted(idx.get(short, set()) - {name})
     return result
 
 
